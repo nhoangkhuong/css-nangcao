@@ -6,8 +6,8 @@
 - **Mã số sinh viên:** 88243020270
 - **Lớp học phần:** 26C3INF50902701
 - **Học phần:** Phát triển ứng dụng Thương mại điện tử (UEH)
-- **GitHub Repository:** `https://github.com/<username>/<repository>` *(cập nhật sau khi đẩy lên GitHub)*
-- **GitHub Pages:** `https://<username>.github.io/<repository>/CSS-NangCao/` *(cập nhật sau khi bật GitHub Pages)*
+- **GitHub Repository:** [https://github.com/nhoangkhuong/css-nangcao](https://github.com/nhoangkhuong/css-nangcao)
+- **GitHub Pages:** [https://nhoangkhuong.github.io/css-nangcao/](https://nhoangkhuong.github.io/css-nangcao/)
 
 ## 2. Mục tiêu thực hiện Lab 07
 
@@ -48,8 +48,8 @@ CSS-NangCao/
 ## 5. Hướng dẫn truy cập các bài thực hành
 
 1. **Truy cập trực tuyến (GitHub Pages):**
-   - Trang chủ Portfolio: `https://<username>.github.io/<repository>/CSS-NangCao/`
-   - Mục lục Lab 07: `https://<username>.github.io/<repository>/CSS-NangCao/Lab07/`
+   - Trang chủ Portfolio: https://nhoangkhuong.github.io/css-nangcao/
+   - Mục lục Lab 07: https://nhoangkhuong.github.io/css-nangcao/Lab07/
 2. **Chạy cục bộ (Local):**
    - Mở trực tiếp tệp `index.html` trên trình duyệt hoặc dùng tiện ích **Live Server** trong VS Code.
    - Từ trang chủ, chọn từng nhóm Exercise hoặc mở `Lab07/index.html` để xem chi tiết từng bài thực hành.

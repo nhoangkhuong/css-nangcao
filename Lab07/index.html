@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07 - Danh sách bài tập | Nguyễn Hoàng Khương</title>
+  <style>
+    :root {
+      --primary: #005f6b;
+      --primary-dark: #00434c;
+      --accent: #f26f33;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .group {
+      margin-bottom: 2rem;
+    }
+    .group h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.65rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+      list-style: none;
+    }
+    .grid li a {
+      display: block;
+      padding: 1rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    .grid li a:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(0, 95, 107, 0.1);
+      transform: translateY(-2px);
+    }
+    .ex-code {
+      display: block;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+    .ex-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+    .ex-desc {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="../index.html">&larr; Quay lại trang chủ Portfolio CSS Nâng Cao</a>
+
+  <header>
+    <h1>Lab 07: Advanced CSS &ndash; Layout</h1>
+    <p class="subtitle">Sinh viên: Nguyễn Hoàng Khương &bull; MSSV: 88243020270 &bull; Lớp: 26C3INF50902701</p>
+  </header>
+
+  <section class="group">
+    <h2>Nhóm 1: Document Flow, Positioning &amp; Z-Index (7.1 &ndash; 7.4)</h2>
+    <ul class="grid">
+      <li><a href="Exercise01/lab07-exercise01.html"><span class="ex-code">Exercise 7.1</span><span class="ex-name">Document Flow</span><span class="ex-desc">Quan sát và thay đổi cách phần tử inline/block hiển thị bằng display.</span></a></li>
+      <li><a href="Exercise02/lab07-exercise02.html"><span class="ex-code">Exercise 7.2</span><span class="ex-name">Relative Positioning</span><span class="ex-desc">Định vị tương đối và quan sát ảnh hưởng đến document flow.</span></a></li>
+      <li><a href="Exercise03/lab07-exercise03.html"><span class="ex-code">Exercise 7.3</span><span class="ex-name">Absolute Positioning</span><span class="ex-desc">Định vị tuyệt đối so với ancestor gần nhất có position.</span></a></li>
+      <li><a href="Exercise04/lab07-exercise04.html"><span class="ex-code">Exercise 7.4</span><span class="ex-name">Stacking Using Z-Index</span><span class="ex-desc">Kiểm soát thứ tự chồng lớp và quan hệ phần tử cha/con.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>Nhóm 2: Float, Clear &amp; Positioning (7.5 &ndash; 7.9)</h2>
+    <ul class="grid">
+      <li><a href="Exercise05/lab07-exercise05.html"><span class="ex-code">Exercise 7.5</span><span class="ex-name">Floating Elements</span><span class="ex-desc">Sử dụng float: left và float: right.</span></a></li>
+      <li><a href="Exercise06/lab07-exercise06.html"><span class="ex-code">Exercise 7.6</span><span class="ex-name">Floating in a Container</span><span class="ex-desc">Bố trí phần tử float bên trong container.</span></a></li>
+      <li><a href="Exercise07/lab07-exercise07.html"><span class="ex-code">Exercise 7.7</span><span class="ex-name">Floating Multiple Items</span><span class="ex-desc">Bố trí nhiều phần tử float và quan sát khi thay đổi kích thước cửa sổ.</span></a></li>
+      <li><a href="Exercise08/lab07-exercise08.html"><span class="ex-code">Exercise 7.8</span><span class="ex-name">Floating and Clearing</span><span class="ex-desc">Sử dụng clear để xử lý bố cục sau các phần tử float.</span></a></li>
+      <li><a href="Exercise09/lab07-exercise09.html"><span class="ex-code">Exercise 7.9</span><span class="ex-name">Using Positioning</span><span class="ex-desc">Kết hợp relative và absolute để đặt caption/ảnh chồng lên nhau.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>Nhóm 3: Multi-Column Layout, Responsive &amp; Viewport (7.10 &ndash; 7.13)</h2>
+    <ul class="grid">
+      <li><a href="Exercise10/lab07-exercise10.html"><span class="ex-code">Exercise 7.10</span><span class="ex-name">Two-Column Layout</span><span class="ex-desc">Xây dựng bố cục hai cột bằng margin và float.</span></a></li>
+      <li><a href="Exercise11/lab07-exercise11.html"><span class="ex-code">Exercise 7.11</span><span class="ex-name">Three-Column Layout</span><span class="ex-desc">Xây dựng bố cục ba cột bằng positioning.</span></a></li>
+      <li><a href="Exercise12/lab07-exercise12.html"><span class="ex-code">Exercise 7.12</span><span class="ex-name">Media Queries</span><span class="ex-desc">Tạo stylesheet desktop/mobile và thay đổi bố cục theo chiều rộng màn hình.</span></a></li>
+      <li><a href="Exercise12/lab07-exercise12.html"><span class="ex-code">Exercise 7.13</span><span class="ex-name">Setting the Viewport (chung file 7.12)</span><span class="ex-desc">Khai báo viewport và thay đổi điều khiển điều hướng theo kích thước màn hình.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>Nhóm 4: Transforms, Transitions, Filters &amp; Animations (7.14 &ndash; 7.18)</h2>
+    <ul class="grid">
+      <li><a href="Exercise14/lab07-exercise14.html"><span class="ex-code">Exercise 7.14</span><span class="ex-name">Transforms</span><span class="ex-desc">Thực hành rotate, skew, translate và scale.</span></a></li>
+      <li><a href="Exercise15/lab07-exercise15.html"><span class="ex-code">Exercise 7.15</span><span class="ex-name">Transitions</span><span class="ex-desc">Tạo hiệu ứng chuyển đổi thuộc tính khi hover.</span></a></li>
+      <li><a href="Exercise16/lab07-exercise16.html"><span class="ex-code">Exercise 7.16</span><span class="ex-name">More Transitions</span><span class="ex-desc">Kết hợp nhiều thuộc tính và hiệu ứng chuyển đổi.</span></a></li>
+      <li><a href="Exercise17/lab07-exercise17.html"><span class="ex-code">Exercise 7.17</span><span class="ex-name">Filters</span><span class="ex-desc">Thực hành saturate, grayscale, contrast, brightness, blur, invert, sepia, hue-rotate và opacity.</span></a></li>
+      <li><a href="Exercise18/lab07-exercise18.html"><span class="ex-code">Exercise 7.18</span><span class="ex-name">Animations</span><span class="ex-desc">Sử dụng @keyframes, animation-duration, iteration-count, delay và shorthand animation.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>Nhóm 5: Bootstrap Grid System (7.19)</h2>
+    <ul class="grid">
+      <li><a href="Exercise19/lab07-exercise19.html"><span class="ex-code">Exercise 7.19</span><span class="ex-name">Using Bootstrap</span><span class="ex-desc">Sử dụng Bootstrap grid, navbar, panel, list-group, jumbotron, button và nested columns.</span></a></li>
+    </ul>
+  </section>
+</body>
+</html>

@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Nâng Cao - Lab 07 | Nguyễn Hoàng Khương</title>
+  <style>
+    :root {
+      --primary: #005f6b;
+      --primary-dark: #00434c;
+      --accent: #f26f33;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero / Personal Info */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #0a7c8c 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .avatar-wrap {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #ffd166);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f2933;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      overflow: hidden;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.02rem;
+      margin-bottom: 1.25rem;
+      max-width: 680px;
+    }
+
+    .student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .meta-pill strong {
+      color: #ffd166;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #dc5b20;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(242, 111, 51, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Intro */
+    .intro-text {
+      color: #334155;
+      font-size: 1rem;
+    }
+
+    .intro-text p + p {
+      margin-top: 0.85rem;
+    }
+
+    /* Exercise Groups */
+    .exercise-groups-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .exercise-group {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.4rem;
+      background: #f8fafc;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .group-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .exercise-group h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .group-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .exercise-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      list-style: none;
+    }
+
+    .exercise-list.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .exercise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      height: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+    }
+
+    .exercise-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(0, 95, 107, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .ex-num {
+      flex-shrink: 0;
+      min-width: 44px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e0f2f1;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border-radius: 7px;
+      margin-top: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .exercise-item:hover .ex-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .ex-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ex-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .ex-desc {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .ex-arrow {
+      flex-shrink: 0;
+      color: #94a3b8;
+      font-size: 1rem;
+      align-self: center;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .exercise-item:hover .ex-arrow {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .section-footer-action {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      padding: 0.9rem 1.15rem;
+      border-radius: 10px;
+    }
+
+    .note-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .btn-lab-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-lab-all:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Knowledge & Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-item {
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .skill-item h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-item p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* Self Reflection */
+    .reflection-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef6f7 100%);
+      border: 1px solid #d5e6e8;
+      border-radius: 12px;
+      padding: 1.5rem;
+      color: #1e293b;
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .hero {
+        padding: 2.5rem 1.25rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+
+      .student-meta,
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .section-card {
+        padding: 1.35rem;
+      }
+
+      .exercise-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        CSS Nâng Cao &ndash; Lab 07
+      </a>
+      <ul class="nav-links">
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#bai-tap">Danh sách Exercise</a></li>
+        <li><a href="#kien-thuc">Kiến thức</a></li>
+        <li><a href="#tu-danh-gia">Tự đánh giá</a></li>
+        <li><a href="Lab07/index.html">Mục lục Lab 07</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="avatar-wrap" aria-label="Ảnh đại diện sinh viên Nguyễn Hoàng Khương">
+        <div class="avatar-inner">
+          <img src="Lab07/images/avatar.jpg" alt="Nguyễn Hoàng Khương">
+        </div>
+      </div>
+
+      <div>
+        <span class="hero-badge">UEH &bull; Phát triển ứng dụng TMĐT &bull; Chương 5</span>
+        <h1>Nguyễn Hoàng Khương</h1>
+        <p class="hero-subtitle">
+          Portfolio tổng hợp bài thực hành <strong>Lab 07: Advanced CSS &ndash; Layout</strong>, bao gồm định vị phần tử, bố cục nhiều cột, thiết kế responsive, hiệu ứng CSS và Bootstrap Grid System.
+        </p>
+
+        <div class="student-meta">
+          <div class="meta-pill"><strong>MSSV:</strong> 88243020270</div>
+          <div class="meta-pill"><strong>Lớp học phần:</strong> 26C3INF50902701</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Lab07/index.html">Xem danh sách Lab 07</a>
+          <a class="btn btn-outline" href="https://github.com/nhoangkhuong/css-nangcao" target="_blank" rel="noopener noreferrer">
+            GitHub Repository
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4.2 Giới thiệu -->
+    <section class="section-card" id="gioi-thieu">
+      <div class="section-header">
+        <h2>Giới thiệu về bài thực hành</h2>
+        <p>Mục tiêu của Lab 07 và vai trò của CSS nâng cao trong thiết kế giao diện web hiện đại</p>
+      </div>
+      <div class="intro-text">
+        <p>
+          Bài thực hành <strong>Lab 07 &ndash; Advanced CSS: Layout</strong> nhằm giúp sinh viên nắm vững các kỹ thuật bố cục và định kiểu nâng cao trong thiết kế giao diện web hiện đại. Thông qua hệ thống bài tập từ Exercise 7.1 đến 7.19, sinh viên được thực hành kiểm soát document flow, định vị phần tử (positioning, z-index), bố cục nhiều cột bằng float và xây dựng giao diện với Bootstrap Grid System.
+        </p>
+        <p>
+          Trong thực tế phát triển website, CSS nâng cao giữ vai trò nền tảng để tổ chức nội dung khoa học, đảm bảo tính thẩm mỹ và sự nhất quán trên toàn trang. Đặc biệt, việc kết hợp media queries và thẻ viewport giúp trang web thích ứng linh hoạt (responsive) trên nhiều kích thước màn hình từ máy tính đến điện thoại di động. Bên cạnh đó, các hiệu ứng transforms, transitions, filters và animations còn nâng cao tính tương tác, mang lại trải nghiệm trực quan và chuyên nghiệp hơn cho người dùng.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4.3 Danh sách và liên kết đến các Exercise -->
+    <section class="section-card" id="bai-tap">
+      <div class="section-header">
+        <h2>Danh sách và liên kết các Exercise (Lab 07)</h2>
+        <p>Đầy đủ 19 bài thực hành (7.1 &ndash; 7.19) được phân chia theo 5 nhóm kỹ thuật trọng tâm</p>
+      </div>
+
+      <div class="exercise-groups-stack">
+        <!-- Nhóm 1 -->
+        <article class="exercise-group">
+          <div class="group-head">
+            <div class="group-head-left">
+              <span class="group-tag">7.1 &ndash; 7.4</span>
+              <h3>Document Flow, Positioning &amp; Z-Index</h3>
+            </div>
+            <span class="group-count">4 bài thực hành</span>
+          </div>
+          <ul class="exercise-list">
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise01/lab07-exercise01.html">
+                <span class="ex-num">7.1</span>
+                <span class="ex-body">
+                  <span class="ex-title">Document Flow</span>
+                  <span class="ex-desc">Quan sát và thay đổi cách phần tử inline/block hiển thị bằng display.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise02/lab07-exercise02.html">
+                <span class="ex-num">7.2</span>
+                <span class="ex-body">
+                  <span class="ex-title">Relative Positioning</span>
+                  <span class="ex-desc">Định vị tương đối và quan sát ảnh hưởng đến document flow.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise03/lab07-exercise03.html">
+                <span class="ex-num">7.3</span>
+                <span class="ex-body">
+                  <span class="ex-title">Absolute Positioning</span>
+                  <span class="ex-desc">Định vị tuyệt đối so với ancestor gần nhất có position.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise04/lab07-exercise04.html">
+                <span class="ex-num">7.4</span>
+                <span class="ex-body">
+                  <span class="ex-title">Stacking Using Z-Index</span>
+                  <span class="ex-desc">Kiểm soát thứ tự chồng lớp và quan hệ phần tử cha/con.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Nhóm 2 -->
+        <article class="exercise-group">
+          <div class="group-head">
+            <div class="group-head-left">
+              <span class="group-tag">7.5 &ndash; 7.9</span>
+              <h3>Float, Clear và Positioning</h3>
+            </div>
+            <span class="group-count">5 bài thực hành</span>
+          </div>
+          <ul class="exercise-list">
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise05/lab07-exercise05.html">
+                <span class="ex-num">7.5</span>
+                <span class="ex-body">
+                  <span class="ex-title">Floating Elements</span>
+                  <span class="ex-desc">Sử dụng float: left và float: right.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise06/lab07-exercise06.html">
+                <span class="ex-num">7.6</span>
+                <span class="ex-body">
+                  <span class="ex-title">Floating in a Container</span>
+                  <span class="ex-desc">Bố trí phần tử float bên trong container.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise07/lab07-exercise07.html">
+                <span class="ex-num">7.7</span>
+                <span class="ex-body">
+                  <span class="ex-title">Floating Multiple Items</span>
+                  <span class="ex-desc">Bố trí nhiều phần tử float và quan sát khi thay đổi kích thước cửa sổ.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise08/lab07-exercise08.html">
+                <span class="ex-num">7.8</span>
+                <span class="ex-body">
+                  <span class="ex-title">Floating and Clearing</span>
+                  <span class="ex-desc">Sử dụng clear để xử lý bố cục sau các phần tử float.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise09/lab07-exercise09.html">
+                <span class="ex-num">7.9</span>
+                <span class="ex-body">
+                  <span class="ex-title">Using Positioning</span>
+                  <span class="ex-desc">Kết hợp relative và absolute để đặt caption/ảnh chồng lên nhau.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Nhóm 3 -->
+        <article class="exercise-group">
+          <div class="group-head">
+            <div class="group-head-left">
+              <span class="group-tag">7.10 &ndash; 7.13</span>
+              <h3>Multi-Column Layout, Responsive &amp; Viewport</h3>
+            </div>
+            <span class="group-count">4 bài thực hành</span>
+          </div>
+          <ul class="exercise-list">
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise10/lab07-exercise10.html">
+                <span class="ex-num">7.10</span>
+                <span class="ex-body">
+                  <span class="ex-title">Two-Column Layout</span>
+                  <span class="ex-desc">Xây dựng bố cục hai cột bằng margin và float.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise11/lab07-exercise11.html">
+                <span class="ex-num">7.11</span>
+                <span class="ex-body">
+                  <span class="ex-title">Three-Column Layout</span>
+                  <span class="ex-desc">Xây dựng bố cục ba cột bằng positioning.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise12/lab07-exercise12.html">
+                <span class="ex-num">7.12</span>
+                <span class="ex-body">
+                  <span class="ex-title">Media Queries</span>
+                  <span class="ex-desc">Tạo stylesheet desktop/mobile và thay đổi bố cục theo chiều rộng màn hình.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise12/lab07-exercise12.html">
+                <span class="ex-num">7.13</span>
+                <span class="ex-body">
+                  <span class="ex-title">Setting the Viewport (chung bộ file 7.12)</span>
+                  <span class="ex-desc">Khai báo viewport và thay đổi điều khiển điều hướng theo kích thước màn hình.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Nhóm 4 -->
+        <article class="exercise-group">
+          <div class="group-head">
+            <div class="group-head-left">
+              <span class="group-tag">7.14 &ndash; 7.18</span>
+              <h3>Transforms, Transitions, Filters &amp; Animations</h3>
+            </div>
+            <span class="group-count">5 bài thực hành</span>
+          </div>
+          <ul class="exercise-list">
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise14/lab07-exercise14.html">
+                <span class="ex-num">7.14</span>
+                <span class="ex-body">
+                  <span class="ex-title">Transforms</span>
+                  <span class="ex-desc">Thực hành rotate, skew, translate và scale.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise15/lab07-exercise15.html">
+                <span class="ex-num">7.15</span>
+                <span class="ex-body">
+                  <span class="ex-title">Transitions</span>
+                  <span class="ex-desc">Tạo hiệu ứng chuyển đổi thuộc tính khi hover.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise16/lab07-exercise16.html">
+                <span class="ex-num">7.16</span>
+                <span class="ex-body">
+                  <span class="ex-title">More Transitions</span>
+                  <span class="ex-desc">Kết hợp nhiều thuộc tính và hiệu ứng chuyển đổi.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise17/lab07-exercise17.html">
+                <span class="ex-num">7.17</span>
+                <span class="ex-body">
+                  <span class="ex-title">Filters</span>
+                  <span class="ex-desc">Thực hành saturate, grayscale, contrast, brightness, blur, invert, sepia, hue-rotate và opacity.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise18/lab07-exercise18.html">
+                <span class="ex-num">7.18</span>
+                <span class="ex-body">
+                  <span class="ex-title">Animations</span>
+                  <span class="ex-desc">Sử dụng @keyframes, animation-duration, iteration-count, delay và shorthand animation.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Nhóm 5 -->
+        <article class="exercise-group">
+          <div class="group-head">
+            <div class="group-head-left">
+              <span class="group-tag">7.19</span>
+              <h3>Bootstrap Grid System &amp; Components</h3>
+            </div>
+            <span class="group-count">1 bài thực hành</span>
+          </div>
+          <ul class="exercise-list single-col">
+            <li>
+              <a class="exercise-item" href="Lab07/Exercise19/lab07-exercise19.html">
+                <span class="ex-num">7.19</span>
+                <span class="ex-body">
+                  <span class="ex-title">Using Bootstrap</span>
+                  <span class="ex-desc">Sử dụng Bootstrap grid, navbar, panel, list-group, jumbotron, button và nested columns.</span>
+                </span>
+                <span class="ex-arrow">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="section-footer-action">
+        <p class="note-text">
+          <strong>Lưu ý:</strong> Theo tài liệu hướng dẫn Lab 07, <em>Exercise 7.13 (Setting the Viewport)</em> được thực hiện trực tiếp trên bộ file của <em>Exercise 7.12</em> để bổ sung thẻ viewport và điều chỉnh thanh điều hướng responsive.
+        </p>
+        <a class="btn-lab-all" href="Lab07/index.html">Mở trang mục lục Lab 07 &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 4.4 Những kiến thức và kỹ năng đã học được -->
+    <section class="section-card" id="kien-thuc">
+      <div class="section-header">
+        <h2>Những kiến thức và kỹ năng đã học được</h2>
+        <p>Tóm lược các kỹ thuật CSS nâng cao đã thực hành trong Lab 07</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-item">
+          <h3>1. Document Flow, Positioning &amp; Z-Index</h3>
+          <p>Hiểu rõ luồng hiển thị mặc định của phần tử inline/block, chuyển đổi bằng <code>display</code>, định vị <code>relative</code>/<code>absolute</code> và kiểm soát thứ tự xếp lớp bằng <code>z-index</code>.</p>
+        </div>
+        <div class="skill-item">
+          <h3>2. Float và Clear</h3>
+          <p>Sử dụng <code>float: left/right</code> để sắp xếp hình ảnh và khối nội dung song song, kết hợp <code>clear</code> để tránh vỡ bố cục sau các phần tử trôi.</p>
+        </div>
+        <div class="skill-item">
+          <h3>3. Bố cục hai cột, ba cột &amp; Responsive</h3>
+          <p>Xây dựng cấu trúc trang nhiều cột bằng margin, float và positioning, đảm bảo bố cục co giãn hợp lý khi thay đổi kích thước cửa sổ trình duyệt.</p>
+        </div>
+        <div class="skill-item">
+          <h3>4. Media Queries và Viewport</h3>
+          <p>Khai báo thẻ <code>viewport</code> và viết CSS theo điều kiện chiều rộng màn hình để tách biệt giao diện desktop và mobile mượt mà.</p>
+        </div>
+        <div class="skill-item">
+          <h3>5. Transforms, Transitions, Filters &amp; Animations</h3>
+          <p>Tạo tương tác trực quan với <code>rotate/scale/translate/skew</code>, hiệu ứng hover mượt bằng <code>transition</code>, bộ lọc ảnh <code>filter</code> và chuyển động với <code>@keyframes</code>.</p>
+        </div>
+        <div class="skill-item">
+          <h3>6. Bootstrap Grid System</h3>
+          <p>Khai thác hệ thống lưới 12 cột, nested columns cùng các thành phần dựng sẵn (navbar, panel, list-group, jumbotron, button) để xây dựng giao diện nhanh và đồng nhất.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5 Tự đánh giá sau khi hoàn thành -->
+    <section class="section-card" id="tu-danh-gia">
+      <div class="section-header">
+        <h2>Tự đánh giá sau khi hoàn thành</h2>
+        <p>Tổng kết quá trình thực hành và khả năng vận dụng vào website thương mại điện tử</p>
+      </div>
+
+      <div class="reflection-box">
+        <p>
+          Sau khi hoàn thành Lab 07, mình đã nắm vững nhiều kỹ thuật CSS nâng cao như positioning (relative, absolute, z-index), float/clear, bố cục nhiều cột, media queries, viewport, transforms, transitions, filters, animations và Bootstrap Grid System. Trong đó, Exercise 7.12&ndash;7.13 (Media Queries &amp; Viewport) hữu ích nhưng cũng khó nhất vì cần căn chỉnh cẩn thận để giao diện không bị vỡ khi thay đổi kích thước màn hình. Để xây dựng website responsive, các kỹ thuật cốt lõi là thẻ viewport, media queries và lưới 12 cột của Bootstrap. Khi ứng dụng vào website thương mại điện tử, mình có thể thiết kế trang danh mục sản phẩm nhiều cột, menu điều hướng responsive trên điện thoại, banner nổi bật, trang chi tiết sản phẩm rõ ràng và hiệu ứng hover mượt mà cho từng thẻ sản phẩm.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 &bull; <strong>Nguyễn Hoàng Khương</strong> (MSSV: 88243020270 &ndash; Lớp: 26C3INF50902701) &bull;
+      <a href="Lab07/index.html">Mục lục Lab 07</a>
+    </p>
+  </footer>
+</body>
+</html>
